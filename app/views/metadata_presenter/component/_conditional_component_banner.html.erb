@@ -1,4 +1,4 @@
-<% if single_page_preview? && !editable? && @page.conditional_components.any? %>
+<% if single_page_preview? && !editable? && conditional_components_present? %>
   <%= govuk_notification_banner(title_text: t('presenter.notification_banners.important')) do |nb|
     nb.with_heading(text: t('presenter.conditional_content.notification'))
   end %>
