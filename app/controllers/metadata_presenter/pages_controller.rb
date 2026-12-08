@@ -41,27 +41,7 @@ module MetadataPresenter
     helper_method :conditional_components_present?
 
     def form_page_title
-      if @page
-        if @page.components.present?
-          if @page.components.first['label'].present?
-            "#{@page.components.first['label']} - #{service.service_name} - GOV.UK"
-          elsif @page.components.first['legend'].present?
-            "#{@page.components.first['legend']} - #{service.service_name} - GOV.UK"
-          elsif @page.title.present?
-            "#{@page.title} - #{service.service_name} - GOV.UK"
-          elsif @page.heading.present?
-            "#{@page.heading} - #{service.service_name} - GOV.UK"
-          end
-        elsif @page.title.present?
-          "#{@page.title} - #{service.service_name} - GOV.UK"
-        elsif @page.heading.present?
-          "#{@page.heading} - #{service.service_name} - GOV.UK"
-        else
-          service.present? && service.service_name ? "#{service.service_name} - GOV.UK" : 'MoJ Forms'
-        end
-      else
-        service.present? && service.service_name ? "#{service.service_name} - GOV.UK" : 'MoJ Forms'
-      end
+      PageTitlePresenter.new(@page, service).form_page_title
     end
     helper_method :form_page_title
   end
