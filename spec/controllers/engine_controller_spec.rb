@@ -347,4 +347,29 @@ RSpec.describe MetadataPresenter::EngineController, type: :controller do
       end
     end
   end
+
+  describe '#show_save_and_return' do
+    let(:page) { double(MetadataPresenter::Page) }
+
+    before do
+      allow(page).to receive(:upload_components).and_return(upload_components)
+      controller.instance_variable_set(:@page, page)
+    end
+
+    context 'when there are no upload components' do
+      let(:upload_components) { {} }
+
+      it 'shows save and return' do
+        expect(controller.show_save_and_return).to be_truthy
+      end
+    end
+
+    context 'when there are upload components' do
+      let(:upload_components) { %w[A B] }
+
+      it 'does not show save and return' do
+        expect(controller.show_save_and_return).to be_falsey
+      end
+    end
+  end
 end
