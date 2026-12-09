@@ -1,5 +1,9 @@
 module MetadataPresenter
   class TraversedPages
+    include ActiveModel::Validations
+
+    validate :exit_page_not_in_answers
+
     attr_reader :service, :user_data, :current_page
 
     def initialize(service, user_data, current_page = nil)
@@ -42,6 +46,12 @@ module MetadataPresenter
 
     def page_in_flow?(obj)
       obj.is_a?(MetadataPresenter::Page) && obj.uuid != current_page&.uuid
+    end
+
+    def exit_page_not_in_answers
+      return unless service.has_exit_page? && current_page&.type == 'page.checkanswers'
+
+      errors.add(:base, 'This person is invalid because ...')
     end
   end
 end

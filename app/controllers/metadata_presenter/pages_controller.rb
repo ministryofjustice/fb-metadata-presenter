@@ -32,7 +32,8 @@ module MetadataPresenter
     helper_method :show_save_and_return
 
     def answered_pages
-      TraversedPages.new(service, load_user_data, @page).all
+      traversed_pages = MetadataPresenter::TraversedPages.new(service, load_user_data, @page)
+      @page.errors.merge!(traversed_pages.errors) unless traversed_pages.valid?
     end
 
     def conditional_components_present?
