@@ -74,6 +74,12 @@ class MetadataPresenter::Service < MetadataPresenter::Metadata
     end
   end
 
+  def has_exit_page?
+    @has_exit_page ||= pages.find do |page|
+      page.type == 'page.exit'
+    end
+  end
+
   def meta
     MetadataPresenter::Meta.new(configuration['meta'])
   end
