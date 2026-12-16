@@ -94,7 +94,7 @@ module MetadataPresenter
     end
 
     def pages_presenters
-      PageAnswersPresenter.map(
+      PageAnswersPresenter.grouped_by_page(
         view: view_context,
         pages: answered_pages,
         answers: @user_data

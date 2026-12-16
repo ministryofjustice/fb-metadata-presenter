@@ -6,7 +6,7 @@ RSpec.describe MetadataPresenter::PagesController do
     end
 
     it 'maps the answers' do
-      expect(MetadataPresenter::PageAnswersPresenter).to receive(:map)
+      expect(MetadataPresenter::PageAnswersPresenter).to receive(:grouped_by_page)
       controller.pages_presenters
     end
   end

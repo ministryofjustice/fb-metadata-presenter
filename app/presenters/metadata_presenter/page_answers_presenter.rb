@@ -8,7 +8,7 @@ module MetadataPresenter
       page.start
     ].freeze
 
-    def self.map(view:, pages:, answers:)
+    def self.grouped_by_page(view:, pages:, answers:)
       user_input_pages(pages).map { |page|
         Array(page.supported_components_by_type(:input)).map do |component|
           new(
