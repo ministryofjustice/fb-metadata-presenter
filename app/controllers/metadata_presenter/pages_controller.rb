@@ -2,6 +2,8 @@ module MetadataPresenter
   class PagesController < EngineController
     before_action :set_caching_header
 
+    helper_method :pages_presenters, :conditional_components_present?, :form_page_title
+
     def show
       @user_data = load_user_data # method signature
 
@@ -24,17 +26,14 @@ module MetadataPresenter
         answers: @user_data
       )
     end
-    helper_method :pages_presenters
 
     def form_page_title
       PageTitlePresenter.new(@page, service).form_page_title
     end
-    helper_method :form_page_title
 
     def conditional_components_present?
       @page.conditional_components.any?
     end
-    helper_method :conditional_components_present?
 
     private
 
