@@ -9,7 +9,7 @@ module MetadataPresenter
     ].freeze
 
     def self.grouped_by_page(view:, pages:, answers:)
-      user_input_pages(pages).map { |page|
+      user_input_pages(pages).filter_map do |page|
         Array(page.supported_components_by_type(:input)).map do |component|
           new(
             view:,
@@ -18,12 +18,13 @@ module MetadataPresenter
             answers:
           )
         end
-      }.reject(&:empty?)
+      end
     end
 
     def self.user_input_pages(pages)
       pages.reject { |page| page.type.in?(NO_USER_INPUT) }
     end
+    private_class_method :user_input_pages
 
     attr_reader :view, :component, :page, :answers
 

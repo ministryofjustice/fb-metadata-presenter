@@ -27,7 +27,7 @@ RSpec.describe MetadataPresenter::PageAnswersPresenter do
       end
     end
 
-    it 'creates one presenter for each input question, in order' do
+    it 'creates one presenter for each input question page, in order' do
       component_ids = page_answers.flatten.map { |presenter| presenter.component.id }
 
       expect(component_ids).to eq(%w[
