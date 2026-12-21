@@ -9,6 +9,7 @@ module MetadataPresenter
       if @page
         load_autocomplete_items
         load_page_content
+        check_route_for_exit if check_answers_page?
 
         @page_answers = PageAnswers.new(@page, @user_data)
         render template: @page.template
@@ -64,5 +65,28 @@ module MetadataPresenter
       end
     end
     helper_method :form_page_title
+
+    def exit_page_in_route?
+      return false if service_answers_validator.nil?
+
+      !service_answers_validator.valid?
+    end
+    helper_method :exit_page_in_route?
+
+    attr_reader :service_answers_validator
+    helper_method :service_answers_validator
+
+    private
+
+    def check_answers_page?
+      @page.type == 'page.checkanswers'
+    end
+
+    def check_route_for_exit
+      @service_answers_validator = ServiceAnswersValidator.new(
+        service:,
+        user_data: @user_data
+      )
+    end
   end
 end

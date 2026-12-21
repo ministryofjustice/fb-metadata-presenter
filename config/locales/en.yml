@@ -15,6 +15,7 @@ en:
       change_html: Change <span class="govuk-visually-hidden">Your answer for %{question}</span>
     errors:
       summary_heading: There is a problem
+      exit_page_in_route: You cannot submit this form
     components:
       upload:
         errors:

@@ -1,6 +1,6 @@
 module MetadataPresenter
   class TraversedPages
-    attr_reader :service, :user_data, :current_page
+    attr_reader :service, :user_data, :current_page, :branch_to_exit
 
     def initialize(service, user_data, current_page = nil)
       @service = service
@@ -18,11 +18,25 @@ module MetadataPresenter
         break if next_object.blank? || next_object.uuid == current_page&.uuid
 
         flow_object = service.flow_object(next_object.uuid)
-        next_object = flow_object.branch? ? evaluated_page(flow_object) : next_flow_object(flow_object.default_next)
+
+        if flow_object.branch?
+          next_object = evaluated_page(flow_object)
+          @branch_to_exit = flow_object if next_object&.type == 'page.exit'
+        else
+          next_object = next_flow_object(flow_object.default_next)
+        end
+
         @pages.push(next_object) if page_in_flow?(next_object)
       end
 
       @pages
+    end
+
+    def question_page_for_exit
+      return nil if branch_to_exit.nil?
+
+      question_page_uuid = branch_to_exit.metadata.dig('next', 'conditionals', 0, 'expressions', 0, 'page')
+      service.find_page_by_uuid(question_page_uuid)
     end
 
     private
