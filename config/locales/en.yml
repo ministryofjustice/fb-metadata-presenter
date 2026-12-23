@@ -15,7 +15,6 @@ en:
       change_html: Change <span class="govuk-visually-hidden">Your answer for %{question}</span>
     errors:
       summary_heading: There is a problem
-      exit_page_in_route: You cannot submit this form
     components:
       upload:
         errors:
@@ -66,6 +65,11 @@ en:
     session_destroyed:
       title: This form has been saved for later
       content: "To continue working on your form, use the one-off link that we have sent to the email address you provided.\r\n\r\nIf you haven't received the email after a few minutes, check your spam folder."
+    check_answers:
+      errors:
+        exit_page_in_route:
+          header: You cannot submit this form
+          body: "You answered %{response} to the question '%{question}'.\n\nThis indicates that you do not need to complete this form. Select 'Continue' if you want to return to the question and change your answer."
     confirmation:
       reference_number: 'Your reference number is:'
       payment_enabled: You still need to pay

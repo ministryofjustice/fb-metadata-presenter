@@ -14,9 +14,5 @@ module MetadataPresenter
     def valid?
       exit_page.nil?
     end
-
-    def error_message
-      I18n.t('presenter.errors.exit_page_in_route')
-    end
   end
 end

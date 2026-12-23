@@ -3,7 +3,7 @@ RSpec.describe MetadataPresenter::ServiceAnswersValidator do
     {
       'page-b_text_1' => 'some text',
       'page-c_text_1' => 'some more text',
-      'page-d_radios_1' => 'Item 3', # to the exit page
+      'page-d_radios_1' => 'Item 3',
       'page-i_text_1' => 'even more text'
     }
   end
