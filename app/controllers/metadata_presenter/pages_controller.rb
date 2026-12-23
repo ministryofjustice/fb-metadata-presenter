@@ -11,7 +11,7 @@ module MetadataPresenter
       if @page
         load_autocomplete_items
         load_page_content
-        check_route_for_exit if check_answers_page?
+        load_service_answers_validator if on_check_answers_page?
 
         @page_answers = PageAnswers.new(@page, @user_data)
         render template: @page.template
@@ -84,11 +84,11 @@ module MetadataPresenter
 
     private
 
-    def check_answers_page?
+    def on_check_answers_page?
       @page.type == 'page.checkanswers'
     end
 
-    def check_route_for_exit
+    def load_service_answers_validator
       @service_answers_validator = ServiceAnswersValidator.new(
         service:,
         user_data: @user_data
