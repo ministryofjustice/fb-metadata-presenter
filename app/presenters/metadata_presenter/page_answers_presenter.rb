@@ -24,6 +24,7 @@ module MetadataPresenter
     def self.user_input_pages(pages)
       pages.reject { |page| page.type.in?(NO_USER_INPUT) }
     end
+    private_class_method :user_input_pages
 
     attr_reader :view, :component, :page, :answers
 

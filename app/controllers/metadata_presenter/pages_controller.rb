@@ -20,19 +20,21 @@ module MetadataPresenter
     def pages_presenters
       PageAnswersPresenter.map(
         view: view_context,
-        pages: answered_pages,
+        pages: pages_on_path,
         answers: @user_data
       )
     end
     helper_method :pages_presenters
 
-    def answered_pages
-      TraversedPages.new(service, load_user_data, @page).all
-    end
-
     def form_page_title
       PageTitlePresenter.new(@page, service).form_page_title
     end
     helper_method :form_page_title
+
+    private
+
+    def pages_on_path
+      TraversedPages.new(service, load_user_data, @page).all
+    end
   end
 end
