@@ -26,6 +26,40 @@ RSpec.describe MetadataPresenter::PageAnswersPresenter do
         expect(page.map(&:page).collect(&:id).uniq.length).to be 1
       end
     end
+
+    it 'creates one presenter for each input question page, in order' do
+      component_ids = page_answers.flatten.map { |presenter| presenter.component.id }
+
+      expect(component_ids).to eq(%w[
+        name_text_1
+        email-address_email_1
+        parent-name_text_1
+        your-age_number_1
+        family-hobbies_textarea_1
+        do-you-like-star-wars_radios_1
+        holiday_date_1
+        burgers_checkboxes_1
+        star-wars-knowledge_radios_1
+        star-wars-knowledge_text_1
+        dog-picture_upload_1
+        dog-picture_upload_2
+        countries_autocomplete_1
+        postal-address_address_1
+      ])
+    end
+
+    it 'keeps questions from the same page in one group' do
+      star_wars_group = page_answers.find { |group| group.first.url == 'star-wars-knowledge' }
+
+      expect(star_wars_group.map { |presenter| presenter.component.id }).to eq(%w[
+        star-wars-knowledge_radios_1
+        star-wars-knowledge_text_1
+      ])
+    end
+
+    it 'ignores the start, check answers and confirmation pages' do
+      expect(page_answers.flatten.map(&:url)).not_to include('/', '/check-answers', '/confirmation')
+    end
   end
 
   describe '#answer' do
