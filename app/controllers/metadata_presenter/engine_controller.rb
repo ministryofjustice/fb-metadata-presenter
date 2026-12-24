@@ -167,6 +167,11 @@ module MetadataPresenter
     end
     helper_method :external_or_relative_link
 
+    def show_save_and_return
+      @page.upload_components.none?
+    end
+    helper_method :show_save_and_return
+
     private
 
     def not_found
