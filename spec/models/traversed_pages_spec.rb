@@ -251,4 +251,43 @@ RSpec.describe MetadataPresenter::TraversedPages do
       end
     end
   end
+
+  describe '#question_page_for_exit' do
+    let(:current_page) { service.find_page_by_url('check-answers') }
+
+    context 'without an exit page in journey' do
+      let(:user_data) { {} }
+      let(:service_metadata) do
+        meta = metadata_fixture(:version)
+        meta['pages'] = meta['pages'].shuffle
+        meta
+      end
+
+      it 'returns nil' do
+        expect(subject.question_page_for_exit).to be_nil
+      end
+    end
+
+    context 'with an exit page in journey' do
+      let(:service_metadata) do
+        meta = metadata_fixture(:branching_7)
+        meta['pages'] = meta['pages'].shuffle
+        meta
+      end
+      let(:user_data) do
+        {
+          'page-b_text_1' => 'some text',
+          'page-c_text_1' => 'some more text',
+          'page-d_radios_1' => 'Item 3',
+          'page-i_text_1' => 'even more text'
+        }
+      end
+
+      it 'returns the page that lead to the branching point' do
+        expect(subject.question_page_for_exit.uuid).to eq '65a2e01a-57dc-4702-8e41-ed8f9921ac7d'
+        expect(subject.question_page_for_exit.type).to eq 'page.singlequestion'
+        expect(subject.question_page_for_exit.url).to eq 'page-d'
+      end
+    end
+  end
 end
