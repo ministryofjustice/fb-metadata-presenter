@@ -284,7 +284,6 @@ RSpec.describe MetadataPresenter::TraversedPages do
       end
 
       it 'returns the page that lead to the branching point' do
-        subject.all
         expect(subject.question_page_for_exit.uuid).to eq '65a2e01a-57dc-4702-8e41-ed8f9921ac7d'
         expect(subject.question_page_for_exit.type).to eq 'page.singlequestion'
         expect(subject.question_page_for_exit.url).to eq 'page-d'

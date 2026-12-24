@@ -1,6 +1,6 @@
 module MetadataPresenter
   class TraversedPages
-    attr_reader :service, :user_data, :current_page, :branch_to_exit
+    attr_reader :service, :user_data, :current_page
 
     def initialize(service, user_data, current_page = nil)
       @service = service
@@ -12,6 +12,15 @@ module MetadataPresenter
     delegate :last, to: :all
 
     def all
+      @all ||= traversed_pages
+    end
+
+    def branch_to_exit
+      all
+      @branch_to_exit
+    end
+
+    def traversed_pages
       next_object = service.start_page
 
       service.flow.size.times do
