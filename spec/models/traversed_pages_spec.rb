@@ -268,7 +268,7 @@ RSpec.describe MetadataPresenter::TraversedPages do
       end
     end
 
-    context 'with an exit page in journey' do
+    context 'with an exit page that was immediately after the question page in journey' do
       let(:service_metadata) do
         meta = metadata_fixture(:branching_7)
         meta['pages'] = meta['pages'].shuffle
@@ -283,10 +283,48 @@ RSpec.describe MetadataPresenter::TraversedPages do
         }
       end
 
-      it 'returns the page that lead to the branching point' do
+      it 'returns to the question page that lead to the branching point' do
         expect(subject.question_page_for_exit.uuid).to eq '65a2e01a-57dc-4702-8e41-ed8f9921ac7d'
         expect(subject.question_page_for_exit.type).to eq 'page.singlequestion'
         expect(subject.question_page_for_exit.url).to eq 'page-d'
+      end
+    end
+
+    context 'with an exit page that was two questions earlier in the journey' do
+      let(:service_metadata) do
+        meta = metadata_fixture(:two_questions_ago_conditional)
+        meta['pages'] = meta['pages'].shuffle
+        meta
+      end
+      let(:user_data) do
+        {
+          "branch-question-1_radios_1" => "2",
+          "branch-question-2_radios_1" => "5"
+        }
+      end
+
+      it 'returns to the question page that lead to the branching point' do
+        expect(subject.question_page_for_exit.uuid).to eq '5fa39b1a-6ceb-46a6-8d10-40270d42016d'
+        expect(subject.question_page_for_exit.type).to eq 'page.singlequestion'
+        expect(subject.question_page_for_exit.url).to eq 'branch-question-1'
+      end
+    end
+
+    context 'with an exit page from two branching point AND conditions' do
+      let(:service_metadata) do
+        metadata_fixture(:branching_conditionals_with_exit_page)
+      end
+      let(:user_data) do
+        {
+          "favourite-number_radios_1" => "2",
+          "least-favourite-number_radios_1" => "4"
+        }
+      end
+
+      it 'returns to the first question page involved with the branching point AND conditional' do
+        expect(subject.question_page_for_exit.uuid).to eq 'e69ae1c4-6418-4b78-99ff-08b482475e25'
+        expect(subject.question_page_for_exit.type).to eq 'page.singlequestion'
+        expect(subject.question_page_for_exit.url).to eq 'favourite-number'
       end
     end
   end

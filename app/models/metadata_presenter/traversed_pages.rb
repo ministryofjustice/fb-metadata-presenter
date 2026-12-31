@@ -44,8 +44,9 @@ module MetadataPresenter
     def question_page_for_exit
       return nil if branch_to_exit.nil?
 
-      question_page_uuid = branch_to_exit.metadata.dig('next', 'conditionals', 0, 'expressions', 0, 'page')
-      service.find_page_by_uuid(question_page_uuid)
+      question_page_uuids = branch_to_exit.conditionals.first.expressions.map(&:page)
+
+      @pages.find { |page| question_page_uuids.include?(page.uuid) }
     end
 
     private
