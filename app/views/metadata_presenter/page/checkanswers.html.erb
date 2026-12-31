@@ -4,6 +4,23 @@
 
       <%= render partial:'metadata_presenter/component/conditional_component_banner'%>
 
+      <% unless service_answers_validator.valid? %>
+        <% question_page = service_answers_validator.question_page %>
+
+        <div class="govuk-error-summary" data-module="govuk-error-summary">
+          <div role="alert">
+            <h2 class="govuk-error-summary__title">
+              <%= t('presenter.check_answers.errors.exit_page_in_route.header') %>
+            </h2>
+            <div class="govuk-error-summary__body">
+              <%= simple_format(t('presenter.check_answers.errors.exit_page_in_route.body',
+                    response: h(exit_page_response(question_page)),
+                    question: h(question_page.title))) %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
       <h1>
         <span class="fb-editable govuk-heading-xl"
           data-fb-content-type="element"
@@ -102,19 +119,29 @@
             <%= I18n.t('presenter.confirmation.email_basic_disclaimer_html', email_provided: content_tag(:b, confirmation_email)).html_safe %>
           <%end%>
         <%end%>
+
         <br><br>
-        <div class="govuk-button-group">
-          <button <%= 'aria-disabled=true' if editable? %> data-prevent-double-click="true" class="fb-block fb-block-actions govuk-button" data-module="govuk-button" data-block-id="actions" data-block-type="actions">
-            <%= t('presenter.actions.submit') -%>
-          </button>
-          <% if save_and_return_enabled? %>
-            <% if editor_preview? || editable? %>
-              <%= button_to t('presenter.save_and_return.actions.save'), '/', params: { page_slug:request.env['PATH_INFO'] }, method: :post, class: "govuk-button govuk-button--secondary", name: 'save_for_later_check_answers', disabled: true %>
-            <% else %>
-              <%= button_to t('presenter.save_and_return.actions.save'), '/', params: { page_slug:request.env['PATH_INFO'] }, method: :post, class: "govuk-button govuk-button--secondary", name: 'save_for_later_check_answers', value: 'true' %>
+
+        <% if exit_page_in_route? %>
+          <div class="govuk-button-group">
+            <%= link_to t('presenter.actions.continue'),
+              editable? ? '#' : change_answer_path(url: service_answers_validator.question_page.url),
+              class: "govuk-button govuk-button--primary" %>
+          </div>
+        <% else %>
+          <div class="govuk-button-group">
+            <button <%= 'aria-disabled=true' if editable? %> data-prevent-double-click="true" class="fb-block fb-block-actions govuk-button" data-module="govuk-button" data-block-id="actions" data-block-type="actions">
+              <%= t('presenter.actions.submit') -%>
+            </button>
+            <% if save_and_return_enabled? %>
+              <% if editor_preview? || editable? %>
+                <%= button_to t('presenter.save_and_return.actions.save'), '/', params: { page_slug:request.env['PATH_INFO'] }, method: :post, class: "govuk-button govuk-button--secondary", name: 'save_for_later_check_answers', disabled: true %>
+              <% else %>
+                <%= button_to t('presenter.save_and_return.actions.save'), '/', params: { page_slug:request.env['PATH_INFO'] }, method: :post, class: "govuk-button govuk-button--secondary", name: 'save_for_later_check_answers', value: 'true' %>
+              <% end %>
             <% end %>
-          <% end %>
-        </div>
+          </div>
+        <% end %>
       <% end %>
 
     </div>

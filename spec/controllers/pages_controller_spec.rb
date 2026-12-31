@@ -19,6 +19,7 @@ RSpec.describe MetadataPresenter::PagesController do
 
       before do
         allow(page).to receive(:template).and_return(template_page)
+        allow(page).to receive(:type).and_return('page.start')
         allow(page).to receive(:autocomplete_component_present?).and_return(false)
         allow(page).to receive(:load_all_content)
         allow(page).to receive(:load_conditional_content)

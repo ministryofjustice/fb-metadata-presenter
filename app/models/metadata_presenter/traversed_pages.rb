@@ -12,17 +12,41 @@ module MetadataPresenter
     delegate :last, to: :all
 
     def all
+      @all ||= traversed_pages
+    end
+
+    def branch_to_exit
+      all
+      @branch_to_exit
+    end
+
+    def traversed_pages
       next_object = service.start_page
 
       service.flow.size.times do
         break if next_object.blank? || next_object.uuid == current_page&.uuid
 
         flow_object = service.flow_object(next_object.uuid)
-        next_object = flow_object.branch? ? evaluated_page(flow_object) : next_flow_object(flow_object.default_next)
+
+        if flow_object.branch?
+          next_object = evaluated_page(flow_object)
+          @branch_to_exit = flow_object if next_object&.type == 'page.exit'
+        else
+          next_object = next_flow_object(flow_object.default_next)
+        end
+
         @pages.push(next_object) if page_in_flow?(next_object)
       end
 
       @pages
+    end
+
+    def question_page_for_exit
+      return nil if branch_to_exit.nil?
+
+      question_page_uuids = branch_to_exit.conditionals.first.expressions.map(&:page)
+
+      @pages.find { |page| question_page_uuids.include?(page.uuid) }
     end
 
     private
