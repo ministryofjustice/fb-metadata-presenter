@@ -298,8 +298,8 @@ RSpec.describe MetadataPresenter::TraversedPages do
       end
       let(:user_data) do
         {
-          "branch-question-1_radios_1" => "2",
-          "branch-question-2_radios_1" => "5"
+          'branch-question-1_radios_1' => '2',
+          'branch-question-2_radios_1' => '5'
         }
       end
 
@@ -316,8 +316,8 @@ RSpec.describe MetadataPresenter::TraversedPages do
       end
       let(:user_data) do
         {
-          "favourite-number_radios_1" => "2",
-          "least-favourite-number_radios_1" => "4"
+          'favourite-number_radios_1' => '2',
+          'least-favourite-number_radios_1' => '4'
         }
       end
 
